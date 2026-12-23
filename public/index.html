@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Cpath fill='%231746c9' d='M0 0h1v2H0z'/%3E%3Cpath fill='%23e23a22' d='M1 0h1v2H1z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Familjen+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<meta property="og:title" content="You write software. I’ll still beat you."><meta property="og:description" content="Same problem, same clock, a real judge. Take the challenge."><meta property="og:type" content="website"><meta property="og:image" content="{{SITE_URL}}/og.png"><meta name="twitter:card" content="summary_large_image">
+<title>Challenge Engineer: can you outbuild me?</title>
+<meta name="description" content="I challenge software engineers to solve real people's problems against the clock. The person with the problem picks the winner. The loser pays the forfeit.">
+</head>
+<body>
+<nav><a class="logo" href="/">Challenge Engineer</a><div><a href="#rules">Rules</a><a href="#problems">Challenges</a><a href="#score">Score</a><a href="#join">Challenge me</a></div></nav>
+<main>
+<noscript><p style="padding:20px">This page needs JavaScript to show the challenges and the sign-up form.</p></noscript>
+<div class="heroend"><div class="hero">
+  <div class="corner you"><h1>You write software.</h1><p>Any job title, any stack, any AI tool. Build something, or just bring a better idea.</p></div>
+  <div class="corner me"><div class="big">I’ll still beat you.</div><p>Same problem, same clock. A real person picks the winner, and the loser pays up on camera.</p></div>
+  <div class="ticket" aria-live="polite">
+    <h2 id="d-title"></h2><p id="d-brief"></p><p class="stake" id="d-stake"></p>
+    <div class="row"><a class="btn" id="d-take" href="#join">Take this one</a><button class="btn plain" id="d-draw">Draw another</button></div>
+  </div>
+</div></div>
+
+<section id="rules"><h2>How a match works</h2>
+<ol class="steps">
+  <li><h3>Meet the person</h3><p>A shop owner, a receptionist, a student. The site only gives the outline. We both hear the real details from them, for the first time, together.</p></li>
+  <li><h3>Start the clock</h3><p>25 to 60 minutes, screens recorded. We can both use any tool, including AI.</p></li>
+  <li><h3>They choose blind</h3><p>They try version A and version B on their own phone, without knowing who built which.</p></li>
+  <li><h3>Loser pays</h3><p>We agree the forfeit before we start. If I lose, I do it too, and the video still goes up.</p></li>
+</ol>
+<div class="kinds">
+  <div><h3>Idea battle, no code</h3><p>We get a topic, 5 minutes to think and 1 minute each to pitch. The judge picks the idea they would really use. Best idea wins.</p></div>
+  <div><h3>Bring your own topic</h3><p>Choose any problem you like, to build or to pitch. You’ve had time to think and I haven’t, so that’s your advantage.</p><a class="btn plain" id="own" href="#join">Bring a topic</a></div>
+  <div><h3>Who judges</h3><p>The person with the problem, never one of us. A referee keeps it fair. No judge around? Three strangers vote. If nothing works on either side, we both do the forfeit.</p></div>
+</div>
+<details><summary>The full rules, no loopholes</summary><ul>
+  <li><b>Start from nothing.</b> Empty folder, blank paper. Libraries, templates and AI are fine. Something you already built for this challenge is not.</li>
+  <li><b>Work alone.</b> No calls or messages to friends. Both screens are recorded.</li>
+  <li><b>Same tools for both.</b> If one of us has a paid AI tool, the other gets offered it too.</li>
+  <li><b>Hands off at zero.</b> Only what works when the clock ends gets judged.</li>
+  <li><b>The clock stops only for the referee,</b> for a power or internet cut, and it stops for both of us.</li>
+  <li><b>The judge says if they know either of us.</b> If they do, we find a new judge or say it in the video.</li>
+  <li><b>Can’t decide?</b> Most checks passed wins. Still level? In a build, first to finish wins. In an idea battle, one more 30-second pitch each.</li>
+  <li><b>Walk away and you lose.</b> No excuses, that includes me.</li>
+  <li><b>Forfeits stay safe.</b> Nothing dangerous, illegal or humiliating. Either of us can refuse one before the clock starts, not after.</li>
+</ul></details></section>
+
+<section id="problems" class="problems"><h2>Pick your challenge</h2>
+<div class="filters" id="filters"></div><div id="list"></div><button class="btn" id="more"></button></section>
+
+<section id="road"><h2>The road to the boss</h2><p class="lead">I start with students and climb towards a famous engineer. Two wins move me up a level. Every loss takes one win back.</p>
+<ol class="road" id="levels"></ol></section>
+
+<section id="score"><h2>The score so far</h2>
+<div class="score"><div class="you">Engineers<b id="s-them">0</b></div><div class="me">Me<b id="s-me">0</b></div></div>
+<ul class="results" id="results"></ul></section>
+
+<section id="join" class="join">
+<div><h2>Challenge me</h2><p>Fill this in and I’ll message you to set a place and time. Your contact details are only used to arrange the match.</p></div>
+<form id="form">
+  <label>Name<input name="name" required maxlength="80" autocomplete="name"></label>
+  <label>City<input name="city" required maxlength="80"></label>
+  <label>Email or Instagram<input name="contact" required maxlength="120"></label>
+  <label>What do you do?<input name="work" maxlength="120" placeholder="Backend dev, 3 years"></label>
+  <label>Challenge<select name="problem" id="f-problem"></select></label>
+  <label>Forfeit<select name="stake" id="f-stake"></select></label>
+  <fieldset class="wide" id="f-own" hidden disabled>
+    <label>Your topic<textarea name="topic" rows="2" maxlength="300" required placeholder="Our college canteen queue takes 40 minutes"></textarea></label>
+    <label>How do we fight it out?<select name="kind"><option value="Idea">Pitch an idea</option><option value="Build">Build it</option></select></label>
+  </fieldset>
+  <label class="wide">Say something to me before the match<textarea name="trash" rows="2" maxlength="200"></textarea></label>
+  <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+  <label class="check wide"><input type="checkbox" name="consent" required><span>I’m 18 or older, and I’m happy to be filmed and posted online.</span></label>
+  <div class="wide"><button class="btn plain">Send my challenge</button><p class="msg" id="msg" role="status"></p></div>
+</form>
+<div class="poster" id="poster" hidden><div id="p-img"></div><div><h3>Your match poster is ready</h3><p>Post it on your story and ask your friends who wins.</p><button class="btn plain" id="p-save">Save my poster</button></div></div></section>
+</main>
+<footer><span>Challenge Engineer</span><a href="/match">Open the match clock</a></footer>
+<script src="/problems.js"></script><script src="/poster.js"></script><script src="/app.js"></script>
+</body></html>

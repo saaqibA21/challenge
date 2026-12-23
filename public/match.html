@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Cpath fill='%231746c9' d='M0 0h1v2H0z'/%3E%3Cpath fill='%23e23a22' d='M1 0h1v2H1z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Familjen+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<title>Match clock</title>
+<style>
+body { min-height:100dvh; display:flex; flex-direction:column; }
+#setup { max-width:680px; margin:auto; width:100%; padding:32px 20px; } #setup h1 { font-size:42px; margin-bottom:24px; }
+#live { flex:1; display:flex; flex-direction:column; }
+.top { background:#fff; text-align:center; padding:18px 20px; }
+.top h1 { font-size:clamp(20px,3vw,38px); }
+#clock { font:400 clamp(72px,17vw,230px)/1 var(--display); font-variant-numeric:tabular-nums; }
+#clock.low { color:var(--red); }
+.sides { flex:1; display:grid; grid-template-columns:1fr 1fr; color:#fff; }
+.side { padding:26px clamp(16px,3vw,48px); min-width:0; } .side.me { text-align:left; }
+.side h2 { overflow-wrap:anywhere; margin-bottom:18px; }
+.side label { font-weight:400; font-size:clamp(17px,1.7vw,24px); display:flex; gap:12px; margin:12px 0; align-items:start; cursor:pointer; }
+.side input { width:26px; height:26px; margin:3px 0 0; flex:none; accent-color:var(--sun); }
+.bar { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; padding:16px; background:#fff; }
+.full { position:fixed; inset:0; overflow:auto; display:grid; place-content:safe center; justify-items:center; text-align:center; gap:24px; padding:24px; background:#fff; z-index:5; }
+.full h1 { overflow-wrap:anywhere; } .full p { font-size:clamp(19px,2.2vw,28px); max-width:30em; margin:0; text-align:center; } .full .row { justify-content:center; }
+#ref { background:var(--sun); } #ref h1 { font-size:clamp(34px,6vw,84px); }
+#j-q { font-size:clamp(26px,4vw,54px); }
+.opts { display:grid; grid-template-columns:1fr 1fr; gap:clamp(12px,2vw,28px); width:min(1000px,calc(100vw - 48px)); }
+.opt { background:var(--ink); color:#fff; border-radius:12px; padding:clamp(16px,3vw,36px); text-align:left; min-width:0; }
+.opt.you { background:var(--blue); } .opt.me { background:var(--red); }
+.opt h2 { font-size:clamp(34px,8vw,110px); overflow-wrap:anywhere; margin-bottom:16px; }
+.opt.you h2, .opt.me h2 { font-size:clamp(20px,5vw,64px); }
+.opt label { font-weight:400; display:flex; gap:12px; margin:12px 0; cursor:pointer; } .opt input { width:26px; height:26px; margin:3px 0 0; flex:none; accent-color:var(--sun); }
+.opt .btn { width:100%; margin-top:16px; }
+#count { background:var(--ink); color:var(--sun); } #num { font:400 min(60vw,60vh)/1 var(--display); }
+#win { color:#fff; } #win.you { background:var(--blue); } #win.me { background:var(--red); } #win.draw { background:var(--ink); }
+#win h1 { font-size:clamp(48px,11vw,160px); } #win p { font-size:clamp(22px,3vw,40px); font-weight:700; }
+@media (prefers-reduced-motion:no-preference) { #win { animation:open .5s cubic-bezier(.2,.8,.2,1); } @keyframes open { from { clip-path:circle(0 at 50% 50%); } to { clip-path:circle(100% at 50% 50%); } } }
+</style></head><body>
+<form id="setup"><h1 class="wide">Set up the match</h1>
+  <label>Engineer’s name<input id="them" required maxlength="30"></label>
+  <label>Your name<input id="me" required maxlength="30" placeholder="The name you use online"></label>
+  <label class="wide">Challenge<select id="problem"></select></label>
+  <fieldset class="wide" id="own" hidden disabled><label>Topic<input id="topic" required maxlength="80"></label>
+  <label>Type<select id="kind"><option value="Idea">Idea battle</option><option value="Build">Build</option></select></label>
+  <label>Minutes<input id="mins" type="number" min="1" max="180" value="5" required></label></fieldset>
+  <label class="wide">Forfeit<select id="stake"></select></label>
+  <div class="wide"><button class="btn">Open the clock</button></div></form>
+<div id="live" hidden>
+  <div class="top"><h1 id="title"></h1><div id="clock" role="timer"></div><p id="stakeline"></p></div>
+  <div class="sides"><div class="side you"><h2 id="n-them"></h2><div id="c-them"></div></div><div class="side me"><h2 id="n-me"></h2><div id="c-me"></div></div></div>
+  <div class="bar"><button class="btn" id="go">Start</button><button class="btn plain" id="p-them"></button><button class="btn plain" id="p-me"></button><button class="btn plain" id="tojudge">Go to the judge</button><button class="btn plain" id="reset">New match</button></div>
+</div>
+<div id="ref" class="full" hidden><p>Referee only. Judge, look away.</p><h1 id="r-a"></h1><h1 id="r-b"></h1><p>Put the builds in this order, then hand this screen to the judge.</p><button class="btn" id="hide">Hide the names</button></div>
+<div id="judge" class="full" hidden><h1 id="j-q"></h1><div class="opts" id="opts"></div><button class="btn plain" id="none">Neither one works</button></div>
+<div id="count" class="full" hidden><b id="num" role="status"></b></div>
+<div id="win" class="full" hidden><h1 id="w-name"></h1><p id="w-stake"></p><div class="row"><button class="btn" id="card">Save the result poster</button><button class="btn plain" id="back">Back to the clock</button></div></div>
+<script src="/poster.js"></script>
+<script src="/problems.js"></script>
+<script src="/match.js"></script></body></html>
